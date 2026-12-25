@@ -70,17 +70,53 @@ document.addEventListener("DOMContentLoaded", function () {
                 "<strong>Please correct the following errors:</strong><br><br>" +
                 errors.map(error => "• " + error).join("<br>");
 
-        } else {
+       
+} else {
+
+    result.style.backgroundColor = "#198754";
+    result.textContent = "Sending your message...";
+
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+        method: "POST",
+        body: formData
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        result.style.display = "block";
+
+        if (data.success) {
 
             result.style.backgroundColor = "#198754";
-
-            result.innerHTML =
-                "<strong>Success!</strong><br>" +
-                "your  message is successfully  deliverd .";
+            result.textContent = data.message;
 
             form.reset();
 
+        } else {
+
+            result.style.backgroundColor = "#dc3545";
+            result.textContent = data.message;
+
         }
+
+    })
+
+    .catch(error => {
+
+        result.style.backgroundColor = "#dc3545";
+
+        result.textContent =
+            "Something went wrong. Please try again.";
+
+        console.error(error);
+
+    });
+
+}
 
     });
 
